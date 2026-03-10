@@ -1,0 +1,20 @@
+services:
+  anandclaw:
+    build: .
+    container_name: anandclaw
+    restart: unless-stopped
+    ports:
+      - "8420:8420"
+    volumes:
+      - anandclaw-data:/home/anandclaw/.anandclaw
+    environment:
+      # Uncomment and set the providers you use:
+      # - COPILOT_GITHUB_TOKEN=
+      # - ANANDCLAW_OPENCODE_API_KEY=
+      # - ANANDCLAW_GATEWAY_ENABLED=true
+      - RUST_LOG=info
+    # Override to run a different command:
+    # command: ["agent", "-m", "Hello!"]
+
+volumes:
+  anandclaw-data:

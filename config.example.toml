@@ -1,0 +1,103 @@
+# AnandClaw Configuration
+# Copy to ~/.anandclaw/config.toml and customize
+
+[general]
+# data_dir = "~/.anandclaw"  # Use default
+log_level = "info"
+log_format = "text"
+
+[providers]
+default = "copilot"
+# default_model = "claude-sonnet-4.6"
+
+[providers.codex]
+enabled = false
+base_url = "https://chatgpt.com/backend-api"
+models = ["gpt-5.3-codex", "gpt-5.4"]
+default_model = "gpt-5.3-codex"
+
+[providers.copilot]
+enabled = true
+models = ["claude-sonnet-4.6", "claude-sonnet-4.5", "gpt-4o", "gpt-4.1", "gpt-4.1-mini", "o3-mini"]
+default_model = "claude-sonnet-4.6"
+
+[providers.opencode]
+enabled = false
+models = ["opencode/claude-opus-4-6"]
+default_model = "opencode/claude-opus-4-6"
+
+# [providers.custom]
+# enabled = false
+# base_url = "http://localhost:11434/v1"
+# api_key_env = "CUSTOM_API_KEY"
+# api_mode = "openai-completions"
+# models = ["llama3"]
+
+[agent]
+max_context_tokens = 128000
+max_tool_iterations = 25
+fallback_models = ["claude-sonnet-4.6", "gpt-4.1", "gpt-4o"]
+
+[memory]
+backend = "sqlite"
+db_path = "memory.db"
+embedding_provider = "openai"
+auto_save = true
+
+[gateway]
+enabled = false
+host = "127.0.0.1"
+port = 8420
+enable_tunnel = false
+tunnel_provider = "cloudflare"
+
+[channels.cli]
+enabled = true
+streaming = true
+
+# [channels.telegram]
+# enabled = false
+# bot_token_env = "ANANDCLAW_TELEGRAM_BOT_TOKEN"
+# allowed_users = []
+
+# [channels.discord]
+# enabled = false
+# bot_token_env = "ANANDCLAW_DISCORD_BOT_TOKEN"
+
+[tools.shell]
+enabled = true
+timeout_secs = 30
+denied_commands = ["rm -rf /", "mkfs", "dd"]
+
+[tools.file]
+enabled = true
+denied_paths = ["/etc/shadow", "/etc/passwd"]
+
+[tools.browser]
+enabled = false
+
+[tools.http]
+enabled = true
+timeout_secs = 30
+
+[tools.git]
+enabled = true
+timeout_secs = 30
+
+[tools.cron]
+enabled = false
+
+[tools.screenshot]
+enabled = false
+
+[tools.voice]
+enabled = false
+
+[tools.skills]
+enabled = false
+
+[tools.delegate]
+enabled = false
+
+[identity]
+files = ["IDENTITY.md", "SOUL.md", "USER.md"]

@@ -1,0 +1,9 @@
+[package]
+name = "anandclaw-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anandclaw-core = { workspace = true }
+axum = { workspace = true }

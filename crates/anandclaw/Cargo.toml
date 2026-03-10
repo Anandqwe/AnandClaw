@@ -1,0 +1,29 @@
+[package]
+name = "anandclaw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+default-run = "anandclaw"
+
+[[bin]]
+name = "anandclaw"
+path = "src/main.rs"
+
+[dependencies]
+anandclaw-core = { workspace = true }
+anandclaw-providers = { workspace = true }
+anandclaw-channels = { workspace = true }
+anandclaw-tools = { workspace = true }
+anandclaw-memory = { workspace = true }
+anandclaw-gateway = { workspace = true }
+anandclaw-web = { workspace = true }
+
+tokio = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+dirs = { workspace = true }

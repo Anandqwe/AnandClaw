@@ -1,0 +1,88 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/anandclaw",
+    "crates/core",
+    "crates/providers",
+    "crates/channels",
+    "crates/tools",
+    "crates/memory",
+    "crates/gateway",
+    "crates/web",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/anand/AnandClaw"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+tokio-stream = "0.1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+
+# HTTP
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream"] }
+
+# Web framework
+axum = { version = "0.8", features = ["ws"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+
+# CLI
+clap = { version = "4", features = ["derive"] }
+
+# Database
+rusqlite = { version = "0.32", features = ["bundled", "vtab"] }
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Error handling
+anyhow = "1"
+thiserror = "2"
+
+# Async traits
+async-trait = "0.1"
+
+# Crypto / auth
+sha2 = "0.10"
+base64 = "0.22"
+rand = "0.8"
+uuid = { version = "1", features = ["v4"] }
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Futures
+futures = "0.3"
+futures-util = "0.3"
+
+# URL
+url = "2"
+
+# Directories
+dirs = "6"
+
+# Internal crates
+anandclaw-core = { path = "crates/core" }
+anandclaw-providers = { path = "crates/providers" }
+anandclaw-channels = { path = "crates/channels" }
+anandclaw-tools = { path = "crates/tools" }
+anandclaw-memory = { path = "crates/memory" }
+anandclaw-gateway = { path = "crates/gateway" }
+anandclaw-web = { path = "crates/web" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
